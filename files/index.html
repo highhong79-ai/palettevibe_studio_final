@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaletteVibe Studio - 자료집 & 리플릿 배색 및 서체 추천기</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts for Print & Web -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Montserrat:ital,wght@0,400;0,600;0,800;1,400&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&family=Outfit:wght@400;600;800&family=Pretendard:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'],
+                        serif: ['Noto Serif KR', 'Gowun Batang', 'serif'],
+                        title: ['Pretendard', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(0, 0, 0, 0.08)',
+                        'glow': '0 0 20px -5px rgba(99, 102, 241, 0.3)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        .color-card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .color-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+        }
+
+        .preview-mockup-shadow {
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between mx-auto">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                    <i class="fa-solid fa-swatchbook text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-slate-900 text-lg leading-tight flex items-center gap-2">
+                        PaletteVibe Studio
+                        <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded-full border border-indigo-100">CMYK Print Pro</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">자료집 · 리플릿 · 보고서 맞춤형 배색 & 서체 AI 추천기</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="btn-open-export" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-code"></i>
+                    <span>코드/CMYK 내보내기</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Input Controls & Customization (4 Cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- AI Recommendation Controller Box -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft flex flex-col gap-5">
+                
+                <div class="border-b border-slate-100 pb-3 flex justify-between items-center">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i>
+                        주제 및 감성 기반 생성
+                    </h2>
+                    <span class="text-xs text-slate-400">인쇄 발색 최적화 Engine</span>
+                </div>
+
+                <!-- Topic & Title Input -->
+                <div>
+                    <label for="input-topic" class="block text-xs font-bold text-slate-700 mb-1.5 flex justify-between">
+                        <span>자료집/리플릿 주제 또는 타이틀</span>
+                        <span class="text-indigo-600 font-normal">* 키워드 자동 분석</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="input-topic" 
+                            placeholder="예: 2026 친환경 ESG 경영 성과 보고서, AI 기술 세미나..." 
+                            value="2026 친환경 ESG 경영 성과 보고서"
+                            class="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                        />
+                        <i class="fa-solid fa-heading absolute right-3.5 top-3 text-slate-400 text-xs"></i>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1">주제와 이미지를 Claude AI가 함께 분석해 배색과 서체를 추천합니다.</p>
+                </div>
+
+                <!-- Image Upload (Optional) -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5 flex justify-between">
+                        <span>참고 이미지 (선택)</span>
+                        <span class="text-slate-400 font-normal">색감·분위기 분석용</span>
+                    </label>
+                    <input type="file" id="input-image" accept="image/*" class="hidden" />
+                    <div id="image-drop-zone" class="cursor-pointer w-full border border-dashed border-slate-300 rounded-xl bg-slate-50 hover:bg-slate-100 transition flex items-center justify-center text-center px-3 py-4 gap-2">
+                        <i class="fa-solid fa-image text-slate-400"></i>
+                        <span class="text-xs text-slate-500">클릭해서 이미지를 업로드하세요</span>
+                    </div>
+                    <div id="image-preview-wrap" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-200">
+                        <img id="image-preview" class="w-full h-28 object-cover" />
+                        <button id="btn-remove-image" type="button" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 hover:bg-black/80 text-white text-xs flex items-center justify-center">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mood & Vibe Selector -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2">
+                        희망하는 디자인 분위기 (무드)
+                    </label>
+                    <div class="grid grid-cols-2 gap-2" id="vibe-container">
+                        <button type="button" data-vibe="신뢰감 있고 모던한" class="vibe-btn active px-3 py-2 text-left rounded-xl text-xs font-medium border border-indigo-500 bg-indigo-50/70 text-indigo-700 flex items-center justify-between transition">
+                            <span>🏢 신뢰감 & 모던</span>
+                            <i class="fa-solid fa-check text-[10px] text-indigo-600"></i>
+                        </button>
+                        <button type="button" data-vibe="친환경·자연주의" class="vibe-btn px-3 py-2 text-left rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
+                            <span>🌿 친환경 · 자연</span>
+                            <i class="fa-solid fa-check text-[10px] opacity-0"></i>
+                        </button>
+                        <button type="button" data-vibe="화려하고 감성적인" class="vibe-btn px-3 py-2 text-left rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
+                            <span>🎨 트렌디 · 감성</span>
+                            <i class="fa-solid fa-check text-[10px] opacity-0"></i>
+                        </button>
+                        <button type="button" data-vibe="우아하고 고급스러운" class="vibe-btn px-3 py-2 text-left rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
+                            <span>✨ 우아 · 프리미엄</span>
+                            <i class="fa-solid fa-check text-[10px] opacity-0"></i>
+                        </button>
+                        <button type="button" data-vibe="안정적이고 포근한" class="vibe-btn px-3 py-2 text-left rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
+                            <span>🧸 안락 · 따뜻함</span>
+                            <i class="fa-solid fa-check text-[10px] opacity-0"></i>
+                        </button>
+                        <button type="button" data-vibe="액티브하고 에너지 넘치는" class="vibe-btn px-3 py-2 text-left rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 flex items-center justify-between transition">
+                            <span>🔥 에너제틱 · 축제</span>
+                            <i class="fa-solid fa-check text-[10px] opacity-0"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="btn-generate" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>주제 맞춤 배색 & 서체 추천받기</span>
+                </button>
+            </div>
+
+            <!-- Typography Settings Box -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft flex flex-col gap-4">
+                <div class="border-b border-slate-100 pb-3 flex justify-between items-center">
+                    <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-font text-violet-500"></i>
+                        추천 서체 시스템 (Print & Web)
+                    </h3>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">제목 서체 (Title / Heading)</div>
+                        <div class="flex justify-between items-center mt-1">
+                            <span id="font-title-name" class="font-bold text-slate-800 text-base">Pretendard Bold</span>
+                            <span id="font-title-weight" class="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono">700</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">본문 서체 (Body / Content)</div>
+                        <div class="flex justify-between items-center mt-1">
+                            <span id="font-body-name" class="font-bold text-slate-800 text-base">Noto Sans KR</span>
+                            <span id="font-body-weight" class="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono">400</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-indigo-50/50 rounded-xl border border-indigo-100/60 text-xs text-indigo-900 leading-relaxed flex gap-2">
+                        <i class="fa-solid fa-circle-info text-indigo-500 mt-0.5"></i>
+                        <span id="font-advice-text">가독성과 명확성이 뛰어난 고딕 조합으로, 데이터 중심의 기술 자료집 및 리플릿에 적합합니다.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Drawer Box -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft">
+                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center justify-between">
+                    <span><i class="fa-solid fa-clock-rotate-left text-slate-400 mr-1.5"></i> 추천 저장 내역</span>
+                    <span id="history-count" class="text-[11px] text-slate-400 font-normal">0개 저장됨</span>
+                </h3>
+                <div id="history-list" class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar text-xs">
+                    <p class="text-slate-400 text-center py-4">생성된 배색 내역이 여기에 표시됩니다.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Right Column: Interactive Live Preview & CMYK Palette Display (7 Cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Active Palette Info Header -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span id="palette-badge" class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 font-bold text-[11px] rounded-full">
+                            신뢰감
+                        </span>
+                        <span id="palette-cmyk-status" class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-print"></i> CMYK 발색 검증 완료
+                        </span>
+                    </div>
+                    <h2 id="palette-title" class="text-xl font-extrabold text-slate-900">
+                        2026 친환경 ESG 경영 성과 보고서
+                    </h2>
+                    <p id="palette-desc" class="text-xs text-slate-500 mt-1">
+                        입력된 키워드 및 무드 특성을 도출하여 인쇄 발색(CMYK)에 최적화된 5색 체계입니다.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                    <button id="btn-copy-all" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>전체 HEX 복사</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5-Color CMYK Grid Section -->
+            <div>
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+                    인쇄용 컬러 팔레트 & CMYK 수치
+                </h3>
+                <div id="colors-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <!-- Dynamic Color Cards rendered via JS -->
+                </div>
+            </div>
+
+            <!-- Interactive Print Preview Section (Book Cover & Leaflet Mockup) -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-soft flex flex-col gap-4">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-eye text-indigo-500"></i>
+                            인쇄물 실시간 미리보기 (Live Print Preview)
+                        </h3>
+                        <p class="text-xs text-slate-400">선택한 배색과 서체가 자료집 표지 및 내지에 적용된 가상 목업입니다.</p>
+                    </div>
+
+                    <!-- View Switcher -->
+                    <div class="flex bg-slate-100 p-1 rounded-xl text-xs">
+                        <button id="tab-preview-cover" class="px-3 py-1 bg-white font-bold text-slate-800 rounded-lg shadow-sm transition">
+                            표지 (Cover)
+                        </button>
+                        <button id="tab-preview-inside" class="px-3 py-1 font-medium text-slate-500 rounded-lg hover:text-slate-800 transition">
+                            내지 (Inside)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preview Area Frame -->
+                <div id="preview-frame" class="w-full bg-slate-100 rounded-2xl p-6 sm:p-8 flex items-center justify-center min-h-[380px] relative overflow-hidden transition-all duration-300">
+                    
+                    <!-- Cover View Mockup -->
+                    <div id="mockup-cover-view" class="w-full max-w-sm rounded-xl p-8 preview-mockup-shadow transition-all duration-300 flex flex-col justify-between relative overflow-hidden aspect-[1/1.4]" style="background-color: #f8fafc; color: #0f172a;">
+                        
+                        <!-- Top Header/Role Accent -->
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span id="preview-badge" class="px-2.5 py-1 text-[10px] font-bold uppercase rounded" style="background-color: #2563eb; color: #ffffff;">
+                                    ANNUAL REPORT
+                                </span>
+                                <span id="preview-year" class="text-xs font-mono opacity-60">2026 EDITION</span>
+                            </div>
+
+                            <h3 id="preview-main-title" class="text-2xl font-black leading-tight mb-3" style="font-family: 'Pretendard', sans-serif;">
+                                2026 친환경 ESG 경영 성과 보고서
+                            </h3>
+
+                            <p id="preview-subtitle" class="text-xs opacity-75 leading-relaxed font-light line-clamp-3">
+                                지속 가능한 미래를 향한 친환경 혁신 과제 및 사회적 가치 창출 실적 보고서입니다.
+                            </p>
+                        </div>
+
+                        <!-- Mid Graphic / Pattern Element -->
+                        <div class="my-6 border-y py-4 flex justify-between items-center border-black/10">
+                            <div class="space-y-1">
+                                <div class="text-[10px] font-mono opacity-50">PUBLISHED BY</div>
+                                <div id="preview-publisher" class="text-xs font-bold">SUSTAINABILITY GROUP</div>
+                            </div>
+                            <div class="w-12 h-12 rounded-full border-4 flex items-center justify-center opacity-80" id="preview-circle-accent" style="border-color: #2563eb;">
+                                <i class="fa-solid fa-leaf text-base"></i>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Footer Info -->
+                        <div class="pt-2 border-t border-black/10 flex justify-between items-center text-[10px] opacity-60">
+                            <span>PRINT SPEC: CMYK 100%</span>
+                            <span>OFFICIAL DOCUMENT</span>
+                        </div>
+                    </div>
+
+                    <!-- Inside View Mockup (Hidden by default) -->
+                    <div id="mockup-inside-view" class="w-full max-w-md rounded-xl p-6 preview-mockup-shadow transition-all duration-300 flex flex-col gap-4 hidden aspect-[1/1.3]" style="background-color: #ffffff; color: #0f172a;">
+                        
+                        <!-- Page Section Title -->
+                        <div class="border-b pb-3" style="border-color: #cbd5e1;">
+                            <div id="preview-inside-tag" class="text-[10px] font-bold uppercase mb-1" style="color: #2563eb;">SECTION 01. KEY HIGHLIGHTS</div>
+                            <h4 id="preview-inside-title" class="text-lg font-bold" style="font-family: 'Pretendard', sans-serif;">주요 경영 성과 및 데이터</h4>
+                        </div>
+
+                        <!-- Content Cards -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 rounded-lg flex flex-col justify-between" id="preview-inside-card1" style="background-color: #f8fafc;">
+                                <div class="text-[11px] opacity-70">탄소 배출 감축률</div>
+                                <div class="text-xl font-black mt-2" id="preview-inside-num1" style="color: #2563eb;">-34.2%</div>
+                            </div>
+                            <div class="p-3 rounded-lg flex flex-col justify-between" id="preview-inside-card2" style="background-color: #f8fafc;">
+                                <div class="text-[11px] opacity-70">친환경 투자 금액</div>
+                                <div class="text-xl font-black mt-2" id="preview-inside-num2" style="color: #0f172a;">1,280억</div>
+                            </div>
+                        </div>
+
+                        <!-- Sample Paragraph Block -->
+                        <div class="p-3.5 rounded-lg text-xs leading-relaxed" id="preview-inside-body" style="background-color: #f8fafc; font-family: 'Noto Sans KR', sans-serif;">
+                            본 자료집에 실린 모든 수치는 국제 ESG 공시 기준을 준수하여 작성되었으며, 외부 전문 기관의 서드파티 검증을 거쳤습니다.
+                        </div>
+
+                        <!-- Highlight Callout Box -->
+                        <div class="p-3 rounded-lg text-xs font-semibold flex items-center justify-between text-white" id="preview-inside-accent-box" style="background-color: #2563eb;">
+                            <span><i class="fa-solid fa-circle-check mr-1.5"></i> 2026 ESG 우수 기업 최우수상 수상</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Export Modal Box -->
+    <div id="export-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 flex flex-col gap-4 transform scale-95 transition-transform duration-200" id="export-modal-card">
+            
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-file-export text-indigo-600"></i>
+                    팔레트 & CMYK 스펙 코드 내보내기
+                </h3>
+                <button id="btn-close-modal" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Export Type Tabs -->
+            <div class="flex bg-slate-100 p-1 rounded-xl text-xs gap-1">
+                <button id="tab-export-cmyk" class="export-tab flex-1 py-1.5 font-bold bg-white text-indigo-600 rounded-lg shadow-sm">
+                    인디자인/일러스트 (CMYK)
+                </button>
+                <button id="tab-export-css" class="export-tab flex-1 py-1.5 font-medium text-slate-600 hover:text-slate-800 rounded-lg">
+                    CSS Variables
+                </button>
+                <button id="tab-export-json" class="export-tab flex-1 py-1.5 font-medium text-slate-600 hover:text-slate-800 rounded-lg">
+                    JSON Data
+                </button>
+            </div>
+
+            <!-- Code Textarea -->
+            <div>
+                <textarea id="export-code-area" rows="8" readonly class="w-full p-3.5 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl focus:outline-none custom-scrollbar leading-relaxed"></textarea>
+            </div>
+
+            <!-- Modal Action Footer -->
+            <div class="flex justify-end gap-2 pt-2">
+                <button id="btn-copy-export-code" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>코드 복사하기</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Popup Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl z-50 transition-all duration-300 opacity-0 transform translate-y-2 pointer-events-none flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">클립보드에 복사되었습니다!</span>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        
+        // Global App State
+        let selectedVibe = "신뢰감 있고 모던한";
+        let activeExportTab = "cmyk";
+
+        // Current Palette State
+        let currentPalette = {
+            title: "2026 친환경 ESG 경영 성과 보고서",
+            badge: "친환경",
+            description: "ESG 및 환경 리플릿에 최적화된 딥 포레스트 그린과 테라코타 오렌지 중심의 CMYK 팔레트입니다.",
+            colors: [
+                { role: "Primary", hex: "#14532d", cmyk: "C:88% M:42% Y:100% K:48%", name: "Forest Deep Ink", desc: "표지 메인 컬러 및 주 타이틀" },
+                { role: "Secondary", hex: "#334155", cmyk: "C:70% M:55% Y:40% K:30%", name: "Slate Partition", desc: "보조 섹션, 소제목 및 파티션" },
+                { role: "Accent", hex: "#d97706", cmyk: "C:12% M:60% Y:100% K:2%", name: "Eco Terracotta", desc: "핵심 강조 데이터 및 바 그래프" },
+                { role: "Background", hex: "#f4f7f4", cmyk: "C:4% M:1% Y:4% K:0%", name: "Clean Sage Paper", desc: "내지 배경 및 카드 영역" },
+                { role: "Text", hex: "#0f172a", cmyk: "C:80% M:70% Y:60% K:50%", name: "Body Text Ink", desc: "본문 및 일반 텍스트 잉크" }
+            ],
+            typography: {
+                titleFont: "Pretendard",
+                titleWeight: "700 (Bold)",
+                bodyFont: "Noto Sans KR",
+                bodyWeight: "400 (Regular)",
+                advice: "친환경적이고 신뢰감을 주는 차분한 명조 및 고딕 서체 조합입니다."
+            }
+        };
+
+        // Saved History Array
+        let paletteHistory = [];
+
+        // RGB -> Accurate CMYK Calculation Helper
+        function hexToCmyk(hex) {
+            hex = hex.replace('#', '');
+            if (hex.length === 3) {
+                hex = hex.split('').map(c => c + c).join('');
+            }
+            
+            let r = parseInt(hex.substring(0, 2), 16) / 255;
+            let g = parseInt(hex.substring(2, 4), 16) / 255;
+            let b = parseInt(hex.substring(4, 6), 16) / 255;
+
+            let k = 1 - Math.max(r, g, b);
+            let c = 0, m = 0, y = 0;
+
+            if (k < 1) {
+                c = (1 - r - k) / (1 - k);
+                m = (1 - g - k) / (1 - k);
+                y = (1 - b - k) / (1 - k);
+            } else {
+                c = 0; m = 0; y = 0; k = 1;
+            }
+
+            const cPct = Math.round(c * 100);
+            const mPct = Math.round(m * 100);
+            const yPct = Math.round(y * 100);
+            const kPct = Math.round(k * 100);
+
+            return {
+                c: cPct, m: mPct, y: yPct, k: kPct,
+                text: `C:${cPct}% M:${mPct}% Y:${yPct}% K:${kPct}%`
+            };
+        }
+
+        function generateIntelligentPalette(topic, vibe) {
+            const topicLower = (topic || "자료집").toLowerCase();
+
+            // Default Color Schemes according to Topic Keyword Analysis
+            let primaryHex = "#0f172a";
+            let secondaryHex = "#334155";
+            let accentHex = "#2563eb";
+            let bgHex = "#f8fafc";
+            let textHex = "#0f172a";
+
+            let titleFont = "Pretendard";
+            let bodyFont = "Noto Sans KR";
+            let advice = "전문성과 가독성을 높이는 정돈된 서체 시스템입니다.";
+
+            // Topic Analysis Logic
+            if (topicLower.includes("친환경") || topicLower.includes("esg") || topicLower.includes("자연") || topicLower.includes("환경") || topicLower.includes("생태") || topicLower.includes("그린")) {
+                primaryHex = "#14532d";
+                secondaryHex = "#365314";
+                accentHex = "#d97706";
+                bgHex = "#f4f7f4";
+                titleFont = "Noto Serif KR";
+                bodyFont = "Noto Sans KR";
+                advice = "친환경적이고 신뢰감을 주는 차분한 명조 및 고딕 서체 조합입니다.";
+            } else if (topicLower.includes("금융") || topicLower.includes("경제") || topicLower.includes("투자") || topicLower.includes("보고서") || topicLower.includes("IR") || topicLower.includes("증권")) {
+                primaryHex = "#0a2540";
+                secondaryHex = "#1e293b";
+                accentHex = "#0284c7";
+                bgHex = "#f8fafc";
+                titleFont = "Pretendard";
+                bodyFont = "Noto Sans KR";
+                advice = "수치와 데이터 가독성이 극대화된 현대적 고딕 서체 조합입니다.";
+            } else if (topicLower.includes("기술") || topicLower.includes("ai") || topicLower.includes("it") || topicLower.includes("소프트웨어") || topicLower.includes("개발") || topicLower.includes("컨퍼런스")) {
+                primaryHex = "#0f172a";
+                secondaryHex = "#1e1b4b";
+                accentHex = "#6366f1";
+                bgHex = "#f8fafc";
+                titleFont = "Pretendard";
+                bodyFont = "Noto Sans KR";
+                advice = "샤프하고 세련된 인상을 전하는 IT 컨퍼런스 맞춤 서체 체계입니다.";
+            } else if (topicLower.includes("스타트업") || topicLower.includes("팝업") || topicLower.includes("패션") || topicLower.includes("트렌드") || topicLower.includes("뷰티") || topicLower.includes("예술")) {
+                primaryHex = "#4c1d95";
+                secondaryHex = "#701a75";
+                accentHex = "#f43f5e";
+                bgHex = "#faf5ff";
+                titleFont = "Pretendard";
+                bodyFont = "Noto Sans KR";
+                advice = "시선을 사로잡는 세련되고 감성적인 디스플레이 타이틀 서체 조합입니다.";
+            } else if (topicLower.includes("의료") || topicLower.includes("건강") || topicLower.includes("병원") || topicLower.includes("복지") || topicLower.includes("케어")) {
+                primaryHex = "#0c4a6e";
+                secondaryHex = "#0369a1";
+                accentHex = "#0d9488";
+                bgHex = "#f0f9ff";
+                titleFont = "Pretendard";
+                bodyFont = "Noto Sans KR";
+                advice = "마음을 안심시키는 깨끗하고 편안한 독서 경험을 선사하는 서체입니다.";
+            } else if (topicLower.includes("축제") || topicLower.includes("행사") || topicLower.includes("이벤트") || topicLower.includes("공연") || topicLower.includes("문화")) {
+                primaryHex = "#831843";
+                secondaryHex = "#9a3412";
+                accentHex = "#ea580c";
+                bgHex = "#fff7ed";
+                titleFont = "Black Han Sans";
+                bodyFont = "Noto Sans KR";
+                advice = "축제 및 포스터의 시선 집중도를 높이는 임팩트 있는 타이틀 조합입니다.";
+            }
+
+            // Vibe / Mood Adjustments
+            if (vibe.includes("우아한") || vibe.includes("프리미엄")) {
+                primaryHex = "#31121d";
+                accentHex = "#b45309";
+                titleFont = "Gowun Batang";
+                advice += " 프리미엄 브로슈어 분위기에 적합한 클래식 서체가 결합되었습니다.";
+            } else if (vibe.includes("안정적이고")) {
+                bgHex = "#fefcbf";
+                bgHex = "#fdfbf7";
+                secondaryHex = "#78350f";
+            } else if (vibe.includes("액티브하고")) {
+                accentHex = "#ef4444";
+            }
+
+            // CMYK Text Strings Generation
+            const pCmyk = hexToCmyk(primaryHex);
+            const sCmyk = hexToCmyk(secondaryHex);
+            const aCmyk = hexToCmyk(accentHex);
+            const bgCmyk = hexToCmyk(bgHex);
+            const tCmyk = hexToCmyk(textHex);
+
+            return {
+                title: topic || "맞춤형 자료집 배색",
+                badge: vibe.split(' ')[0],
+                description: `'${topic}'의 산업군 특성과 '${vibe}' 무드를 통합 분석하여 CMYK 발색을 최적화한 팔레트입니다.`,
+                colors: [
+                    { role: "Primary", hex: primaryHex, cmyk: pCmyk.text, name: "Main Brand Ink", desc: "표지 메인 컬러 및 주요 타이틀 영역" },
+                    { role: "Secondary", hex: secondaryHex, cmyk: sCmyk.text, name: "Sub Slate", desc: "보조 섹션, 소제목 및 파티션 바" },
+                    { role: "Accent", hex: accentHex, cmyk: aCmyk.text, name: "Highlight Point", desc: "핵심 데이터 수치, 차트 및 강조 버튼" },
+                    { role: "Background", hex: bgHex, cmyk: bgCmyk.text, name: "Base Paper Tone", desc: "내지 배경 및 카드 면 영역" },
+                    { role: "Text", hex: textHex, cmyk: tCmyk.text, name: "Body Text Ink", desc: "본문 설명글 및 표준 인쇄용 잉크" }
+                ],
+                typography: {
+                    titleFont: titleFont,
+                    titleWeight: "700 (Bold)",
+                    bodyFont: bodyFont,
+                    bodyWeight: "400 (Regular)",
+                    advice: advice
+                }
+            };
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // DOM Elements Cache
+            const inputTopic = document.getElementById('input-topic');
+            const btnGenerate = document.getElementById('btn-generate');
+            const vibeBtns = document.querySelectorAll('.vibe-btn');
+
+            // Image Upload Elements
+            const inputImage = document.getElementById('input-image');
+            const imageDropZone = document.getElementById('image-drop-zone');
+            const imagePreviewWrap = document.getElementById('image-preview-wrap');
+            const imagePreview = document.getElementById('image-preview');
+            const btnRemoveImage = document.getElementById('btn-remove-image');
+            let uploadedImageBase64 = null;
+            let uploadedImageMediaType = null;
+
+            imageDropZone.addEventListener('click', () => inputImage.click());
+
+            inputImage.addEventListener('change', () => {
+                const file = inputImage.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const result = reader.result; // data:image/xxx;base64,....
+                    uploadedImageMediaType = file.type || 'image/jpeg';
+                    uploadedImageBase64 = result.split(',')[1];
+
+                    imagePreview.src = result;
+                    imagePreviewWrap.classList.remove('hidden');
+                    imageDropZone.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            btnRemoveImage.addEventListener('click', () => {
+                uploadedImageBase64 = null;
+                uploadedImageMediaType = null;
+                inputImage.value = '';
+                imagePreviewWrap.classList.add('hidden');
+                imageDropZone.classList.remove('hidden');
+            });
+            
+            const paletteTitle = document.getElementById('palette-title');
+            const paletteBadge = document.getElementById('palette-badge');
+            const paletteDesc = document.getElementById('palette-desc');
+            const colorsGrid = document.getElementById('colors-grid');
+
+            const fontTitleName = document.getElementById('font-title-name');
+            const fontTitleWeight = document.getElementById('font-title-weight');
+            const fontBodyName = document.getElementById('font-body-name');
+            const fontBodyWeight = document.getElementById('font-body-weight');
+            const fontAdviceText = document.getElementById('font-advice-text');
+
+            // Preview Mockup Elements
+            const mockupCoverView = document.getElementById('mockup-cover-view');
+            const mockupInsideView = document.getElementById('mockup-inside-view');
+            const tabPreviewCover = document.getElementById('tab-preview-cover');
+            const tabPreviewInside = document.getElementById('tab-preview-inside');
+
+            const previewBadge = document.getElementById('preview-badge');
+            const previewMainTitle = document.getElementById('preview-main-title');
+            const previewSubtitle = document.getElementById('preview-subtitle');
+            const previewCircleAccent = document.getElementById('preview-circle-accent');
+
+            const previewInsideTag = document.getElementById('preview-inside-tag');
+            const previewInsideNum1 = document.getElementById('preview-inside-num1');
+            const previewInsideAccentBox = document.getElementById('preview-inside-accent-box');
+            const previewInsideBody = document.getElementById('preview-inside-body');
+
+            // Export Modal Elements
+            const btnOpenExport = document.getElementById('btn-open-export');
+            const btnCloseModal = document.getElementById('btn-close-modal');
+            const exportModal = document.getElementById('export-modal');
+            const exportCodeArea = document.getElementById('export-code-area');
+            const btnCopyExportCode = document.getElementById('btn-copy-export-code');
+            const btnCopyAll = document.getElementById('btn-copy-all');
+
+            const tabExportCmyk = document.getElementById('tab-export-cmyk');
+            const tabExportCss = document.getElementById('tab-export-css');
+            const tabExportJson = document.getElementById('tab-export-json');
+
+            // History List Container
+            const historyList = document.getElementById('history-list');
+            const historyCount = document.getElementById('history-count');
+
+            // Vibe Button Click Events
+            vibeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    vibeBtns.forEach(b => {
+                        b.classList.remove('border-indigo-500', 'bg-indigo-50/70', 'text-indigo-700');
+                        b.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-700');
+                        b.querySelector('i').classList.add('opacity-0');
+                    });
+                    btn.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-700');
+                    btn.classList.add('border-indigo-500', 'bg-indigo-50/70', 'text-indigo-700');
+                    btn.querySelector('i').classList.remove('opacity-0');
+
+                    selectedVibe = btn.dataset.vibe;
+                });
+            });
+
+            // Generate Button Click Logic - Calls real Claude AI via backend
+            btnGenerate.addEventListener('click', async () => {
+                const topicVal = inputTopic.value.trim() || "자료집";
+
+                btnGenerate.disabled = true;
+                btnGenerate.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> AI가 ${uploadedImageBase64 ? '이미지와 ' : ''}주제를 분석 중...`;
+
+                try {
+                    const response = await fetch('/api/generate-palette', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            topic: topicVal,
+                            vibe: selectedVibe,
+                            imageBase64: uploadedImageBase64,
+                            imageMediaType: uploadedImageMediaType,
+                        }),
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.error || 'AI 추천을 받아오지 못했습니다.');
+                    }
+
+                    updatePaletteUI(data);
+                    saveToHistory(data);
+                    showToast("Claude AI가 분석한 맞춤 배색이 적용되었습니다!");
+                } catch (err) {
+                    console.error(err);
+                    showToast(err.message || "AI 연동에 실패했습니다. 잠시 후 다시 시도해주세요.");
+                } finally {
+                    btnGenerate.disabled = false;
+                    btnGenerate.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> 주제 맞춤 배색 & 서체 추천받기`;
+                }
+            });
+
+            // Update Palette UI Components
+            function updatePaletteUI(palette) {
+                currentPalette = palette;
+
+                // 1. Text & Header Info
+                paletteTitle.textContent = palette.title;
+                paletteBadge.textContent = palette.badge;
+                paletteDesc.textContent = palette.description;
+
+                // 2. Render 5 Color Cards
+                renderColorCards(palette.colors);
+
+                // 3. Update Typography Block
+                fontTitleName.textContent = palette.typography.titleFont;
+                fontTitleWeight.textContent = palette.typography.titleWeight;
+                fontBodyName.textContent = palette.typography.bodyFont;
+                fontBodyWeight.textContent = palette.typography.bodyWeight;
+                fontAdviceText.textContent = palette.typography.advice;
+
+                // 4. Update Interactive Preview Mockups
+                updatePreviewMockup(palette);
+
+                // 5. Refresh Export Code
+                updateExportCode();
+            }
+
+            // Render 5 Color Cards with HEX & CMYK
+            function renderColorCards(colors) {
+                colorsGrid.innerHTML = '';
+                colors.forEach(col => {
+                    const card = document.createElement('div');
+                    card.className = "bg-white rounded-xl border border-slate-200/80 overflow-hidden flex flex-col color-card-hover";
+                    card.innerHTML = `
+                        <div class="h-20 sm:h-24 w-full relative p-2 flex items-start justify-between" style="background-color: ${col.hex};">
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 bg-black/40 text-white rounded backdrop-blur-sm">${col.role}</span>
+                        </div>
+                        <div class="p-2.5 flex-1 flex flex-col justify-between bg-white">
+                            <div>
+                                <div class="flex justify-between items-center">
+                                    <h4 class="font-bold text-slate-800 text-xs">${col.name}</h4>
+                                </div>
+                                <div class="text-[11px] font-mono font-bold text-slate-900 mt-0.5">${col.hex}</div>
+                                <div class="text-[10px] font-mono text-indigo-600 font-semibold mt-0.5">${col.cmyk}</div>
+                            </div>
+                            <button onclick="copyToClipboard('${col.hex}', '${col.name} HEX 코드가 복사되었습니다.')" class="mt-2 text-[10px] w-full py-1 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded font-medium flex items-center justify-center gap-1 transition">
+                                <i class="fa-regular fa-copy"></i> 복사
+                            </button>
+                        </div>
+                    `;
+                    colorsGrid.appendChild(card);
+                });
+            }
+
+            // Live Preview Mockup Update
+            function updatePreviewMockup(palette) {
+                const pColor = palette.colors.find(c => c.role === "Primary")?.hex || "#0f172a";
+                const sColor = palette.colors.find(c => c.role === "Secondary")?.hex || "#334155";
+                const aColor = palette.colors.find(c => c.role === "Accent")?.hex || "#2563eb";
+                const bgColor = palette.colors.find(c => c.role === "Background")?.hex || "#f8fafc";
+                const tColor = palette.colors.find(c => c.role === "Text")?.hex || "#0f172a";
+
+                // Cover View Update
+                mockupCoverView.style.backgroundColor = bgColor;
+                mockupCoverView.style.color = tColor;
+
+                previewBadge.style.backgroundColor = aColor;
+                previewBadge.style.color = "#ffffff";
+
+                previewMainTitle.style.color = pColor;
+                previewMainTitle.style.fontFamily = `'${palette.typography.titleFont}', sans-serif`;
+                previewMainTitle.textContent = palette.title;
+
+                previewSubtitle.style.color = tColor;
+                previewCircleAccent.style.borderColor = aColor;
+
+                // Inside View Update
+                mockupInsideView.style.backgroundColor = "#ffffff";
+                mockupInsideView.style.color = tColor;
+
+                previewInsideTag.style.color = aColor;
+                previewInsideTitle.style.color = pColor;
+                previewInsideTitle.style.fontFamily = `'${palette.typography.titleFont}', sans-serif`;
+
+                previewInsideNum1.style.color = aColor;
+                previewInsideAccentBox.style.backgroundColor = aColor;
+                previewInsideBody.style.fontFamily = `'${palette.typography.bodyFont}', sans-serif`;
+                previewInsideBody.style.backgroundColor = bgColor;
+            }
+
+            // Preview View Switcher Tabs
+            tabPreviewCover.addEventListener('click', () => {
+                tabPreviewCover.className = "px-3 py-1 bg-white font-bold text-slate-800 rounded-lg shadow-sm transition";
+                tabPreviewInside.className = "px-3 py-1 font-medium text-slate-500 rounded-lg hover:text-slate-800 transition";
+                
+                mockupCoverView.classList.remove('hidden');
+                mockupInsideView.classList.add('hidden');
+            });
+
+            tabPreviewInside.addEventListener('click', () => {
+                tabPreviewInside.className = "px-3 py-1 bg-white font-bold text-slate-800 rounded-lg shadow-sm transition";
+                tabPreviewCover.className = "px-3 py-1 font-medium text-slate-500 rounded-lg hover:text-slate-800 transition";
+                
+                mockupInsideView.classList.remove('hidden');
+                mockupCoverView.classList.add('hidden');
+            });
+
+            // Save Palette to History List
+            function saveToHistory(palette) {
+                paletteHistory.unshift(palette);
+                if (paletteHistory.length > 10) paletteHistory.pop(); // Keep last 10
+
+                historyCount.textContent = `${paletteHistory.length}개 저장됨`;
+                historyList.innerHTML = '';
+
+                paletteHistory.forEach((item, idx) => {
+                    const row = document.createElement('div');
+                    row.className = "p-2.5 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-100 flex justify-between items-center cursor-pointer transition";
+                    row.innerHTML = `
+                        <div class="overflow-hidden pr-2">
+                            <div class="font-bold text-slate-800 truncate">${item.title}</div>
+                            <div class="text-[10px] text-slate-400">${item.badge}</div>
+                        </div>
+                        <div class="flex gap-1 flex-shrink-0">
+                            ${item.colors.slice(0, 4).map(c => `<div class="w-3.5 h-3.5 rounded-full" style="background-color: ${c.hex}"></div>`).join('')}
+                        </div>
+                    `;
+                    row.onclick = () => updatePaletteUI(item);
+                    historyList.appendChild(row);
+                });
+            }
+
+            // Export Code Update
+            function updateExportCode() {
+                if (activeExportTab === "cmyk") {
+                    let code = `/* ${currentPalette.title} - CMYK Print Color Swatches */\n\n`;
+                    currentPalette.colors.forEach(c => {
+                        code += `// ${c.role}: ${c.name}\n`;
+                        code += `HEX: ${c.hex} | ${c.cmyk}\n\n`;
+                    });
+                    code += `/* Recommended Fonts */\nTitle Font: ${currentPalette.typography.titleFont}\nBody Font: ${currentPalette.typography.bodyFont}`;
+                    exportCodeArea.value = code;
+                } else if (activeExportTab === "css") {
+                    let code = `:root {\n  /* ${currentPalette.title} */\n`;
+                    currentPalette.colors.forEach(c => {
+                        code += `  --color-${c.role.toLowerCase()}: ${c.hex}; /* ${c.cmyk} */\n`;
+                    });
+                    code += `  --font-title: '${currentPalette.typography.titleFont}', sans-serif;\n`;
+                    code += `  --font-body: '${currentPalette.typography.bodyFont}', sans-serif;\n}`;
+                    exportCodeArea.value = code;
+                } else if (activeExportTab === "json") {
+                    exportCodeArea.value = JSON.stringify(currentPalette, null, 2);
+                }
+            }
+
+            // Export Modal Tabs
+            tabExportCmyk.addEventListener('click', () => {
+                setActiveExportTab(tabExportCmyk, "cmyk");
+            });
+            tabExportCss.addEventListener('click', () => {
+                setActiveExportTab(tabExportCss, "css");
+            });
+            tabExportJson.addEventListener('click', () => {
+                setActiveExportTab(tabExportJson, "json");
+            });
+
+            function setActiveExportTab(btn, mode) {
+                [tabExportCmyk, tabExportCss, tabExportJson].forEach(b => {
+                    b.className = "export-tab flex-1 py-1.5 font-medium text-slate-600 hover:text-slate-800 rounded-lg";
+                });
+                btn.className = "export-tab flex-1 py-1.5 font-bold bg-white text-indigo-600 rounded-lg shadow-sm";
+                activeExportTab = mode;
+                updateExportCode();
+            }
+
+            // Open/Close Modal
+            btnOpenExport.addEventListener('click', () => {
+                updateExportCode();
+                exportModal.classList.remove('opacity-0', 'pointer-events-none');
+                exportModal.querySelector('#export-modal-card').classList.remove('scale-95');
+                exportModal.querySelector('#export-modal-card').classList.add('scale-100');
+            });
+
+            btnCloseModal.addEventListener('click', closeModal);
+            exportModal.addEventListener('click', (e) => {
+                if (e.target === exportModal) closeModal();
+            });
+
+            function closeModal() {
+                exportModal.classList.add('opacity-0', 'pointer-events-none');
+                exportModal.querySelector('#export-modal-card').classList.remove('scale-100');
+                exportModal.querySelector('#export-modal-card').classList.add('scale-95');
+            }
+
+            // Copy Export Code
+            btnCopyExportCode.addEventListener('click', () => {
+                copyToClipboard(exportCodeArea.value, "내보내기 코드가 복사되었습니다!");
+            });
+
+            // Copy All Colors
+            btnCopyAll.addEventListener('click', () => {
+                const allHex = currentPalette.colors.map(c => `${c.role}: ${c.hex} (${c.cmyk})`).join('\n');
+                copyToClipboard(allHex, "전체 컬러 규격 코드가 복사되었습니다!");
+            });
+
+            // Initial UI Setup
+            updatePaletteUI(currentPalette);
+            saveToHistory(currentPalette);
+        });
+
+        // Global Copy & Toast Helper Function
+        function copyToClipboard(text, message) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+            showToast(message || "클립보드에 복사되었습니다!");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            if (!toast) return;
+
+            toastMessage.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
